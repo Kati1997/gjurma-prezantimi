@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gjurma, prototipi</title>
-<meta name="claude:search" content="Faqe prezantimi për celular e prototipit Gjurma, binjaku dixhital i Tiranës. Tregon rrjedhën e një projekti ndërtimi në shtatë hapa, pamjet reale të ndërfaqes sipas shtatë roleve të përdoruesve, modulet, besueshmërinë e të dhënave dhe kronologjinë e zhvillimit. Ngjyra blu e thellë me portokalli, foto ekrani që zmadhohen me prekje.">
+<meta name="claude:search" content="Faqe prezantimi për celular e prototipit Gjurma, binjaku dixhital i Tiranës. Tregon rrjedhën e një projekti ndërtimi në shtatë hapa, pamjet reale të ndërfaqes sipas shtatë roleve të përdoruesve, një video demo me kapituj, modulet, besueshmërinë e të dhënave dhe kronologjinë e zhvillimit. Ngjyra blu e thellë me portokalli, foto ekrani që zmadhohen me prekje.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -111,6 +111,16 @@ p{margin:0}
 .end .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:22px}
 .end .logo{width:56px;height:56px}
 .note{font-size:14px;color:#a9b8b6;margin-top:26px;max-width:80ch}
+/* videoja */
+.vid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+.vid video{width:100%;height:auto;aspect-ratio:16/9;border-radius:14px;background:#0b1e21;border:1px solid var(--line);display:block}
+.chap{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.chap button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:14px;align-items:baseline;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.chap button:hover{border-color:var(--or)}
+.chap button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.chap button[aria-current=true]{border-color:var(--or);box-shadow:inset 4px 0 0 var(--or)}
+.chap time{font-weight:700;color:var(--or);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:3.2em}
+.vnote{font-size:14px;color:var(--mute);margin-top:10px}
 /* zmadhimi */
 dialog{border:0;padding:0;background:#071416f2;color:#f5f0e6;width:100vw;height:100%;max-width:none;max-height:none;margin:0}
 dialog::backdrop{background:#071416cc}
@@ -122,7 +132,7 @@ dialog::backdrop{background:#071416cc}
 .lb img{max-height:100%;width:auto;border-radius:8px}
 .lb.big .pane{place-items:start}
 .lb.big img{max-height:none;max-width:none;width:1440px}
-@media(max-width:900px){.flow{grid-template-columns:1fr;gap:0}.flow::before{left:21px;right:auto;top:10px;bottom:10px;width:4px;height:auto}.flow li{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:16px;padding:0 0 18px}.flow .n{grid-row:span 2;margin:0}
+@media(max-width:900px){.vid{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:0}.flow::before{left:21px;right:auto;top:10px;bottom:10px;width:4px;height:auto}.flow li{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:16px;padding:0 0 18px}.flow .n{grid-row:span 2;margin:0}
 .role{grid-template-columns:1fr}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.time{grid-template-columns:1fr}}
 @media(max-width:600px){.figs{grid-template-columns:1fr 1fr}.figs div:last-child{grid-column:1/-1}.top nav{display:none}.mods,.levels{grid-template-columns:1fr}.hero .shot{border-radius:10px 10px 0 0}}
 @media(prefers-reduced-motion:no-preference){.gal{scroll-behavior:smooth}}
@@ -132,7 +142,7 @@ dialog::backdrop{background:#071416cc}
 <header class="top">
   <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M80.47,22.57 A41,41 0 1 0 91,50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M91,50 L60,50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M64.91,28.7 A26,26 0 1 0 64.91,71.3" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" rx="2.5" fill="#E0562B"/></svg>
   <b>gjurma</b>
-  <nav aria-label="Seksionet"><a href="#rrjedha">Rrjedha</a><a href="#rolet">Rolet</a><a href="#modulet">Modulet</a><a href="#besueshmeria">Besueshmëria</a><a href="#zhvillimi">Zhvillimi</a></nav>
+  <nav aria-label="Seksionet"><a href="#video">Video</a><a href="#rrjedha">Rrjedha</a><a href="#rolet">Rolet</a><a href="#modulet">Modulet</a><a href="#besueshmeria">Besueshmëria</a><a href="#zhvillimi">Zhvillimi</a></nav>
 </header>
 
 <section class="band dark hero">
@@ -151,6 +161,17 @@ dialog::backdrop{background:#071416cc}
       <div><strong>7</strong><span>role, një model i qytetit</span></div>
       <div><strong>58</strong><span>mbledhës nga 21 institucione dhe burime</span></div>
       <div><strong>2,051</strong><span>njësi plani me rregullat e tyre</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="video" style="padding-top:clamp(16px,3vw,40px)">
+  <div class="wrap">
+    <div class="head"><h2>Shikoni demon: një projekt, shtatë role.</h2><p class="lead mute">Regjistrim nga prototipi që punon sot, 14 minuta, pa zë dhe me tituj. Zgjidhni një kapitull për të kaluar te roli.</p></div>
+    <div class="vid">
+      <div><video id="vd" controls playsinline preload="metadata" poster="video/poster.jpg"><source src="video/gjurma-demo.mp4" type="video/mp4">Shfletuesi juaj nuk e shfaq videon. <a href="video/gjurma-demo.mp4">Shkarkojeni këtu</a>.</video>
+      <p class="vnote">Projekti, dokumentet dhe mendimet janë shembuj prove; modeli 3D dhe të dhënat e qytetit janë reale.</p></div>
+      <ol class="chap" id="chap"></ol>
     </div>
   </div>
 </section>
@@ -273,9 +294,16 @@ const TL = [
   ['09.12.2026', 'Leja dhe dokumentet, ndikimi urban, fizibiliteti, parcelat dhe observatori.'],
   ['10.12.2026', 'Moderimi i mendimeve dhe përmirësime të ndërfaqes.']
 ];
+const CH = [[0, 'Hyrja: problemi dhe zgjidhja'], [76, 'Qytetari'], [156, 'Zhvilluesi'], [518, 'Arkitekti'], [589, 'Ekspertët'], [659, 'Planifikuesi'], [719, 'Rishikuesi'], [747, 'Administratori dhe ofruesit'], [785, 'Panorama dhe rruga përpara']];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 document.getElementById('mods').innerHTML = MODS.map(([t, d, w]) => `<div class="mod"><h3>${esc(t)}</h3><p>${esc(d)}</p><small>${esc(w)}</small></div>`).join('');
 document.getElementById('tl').innerHTML = TL.map(([d, t]) => `<li><time>${esc(d)}</time><p>${esc(t)}</p></li>`).join('');
+const vd = document.getElementById('vd'), chap = document.getElementById('chap');
+const mmss = (t) => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+chap.innerHTML = CH.map(([t, n], i) => `<li><button type="button" data-i="${i}"><time>${mmss(t)}</time><span>${esc(n)}</span></button></li>`).join('');
+chap.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (!b) return; vd.currentTime = CH[+b.dataset.i][0]; const pr = vd.play(); if (pr && pr.catch) pr.catch(() => {}); });
+const mark = () => { let k = 0; CH.forEach(([t], i) => { if (vd.currentTime >= t - 0.5) k = i; }); for (const b of chap.querySelectorAll('button')) b.setAttribute('aria-current', String(b.dataset.i == k)); };
+vd.addEventListener('timeupdate', mark); mark();
 const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
 tabs.innerHTML = ROLES.map((r, i) => `<button type="button" role="tab" id="t-${r.id}" data-i="${i}" aria-selected="false">${esc(r.name)}</button>`).join('');
 let cur = -1;
