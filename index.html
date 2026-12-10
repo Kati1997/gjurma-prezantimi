@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gjurma, prototipi</title>
+<meta name="claude:search" content="Faqe prezantimi për celular e prototipit Gjurma, binjaku dixhital i Tiranës. Tregon rrjedhën e një projekti ndërtimi në shtatë hapa, pamjet reale të ndërfaqes sipas shtatë roleve të përdoruesve, modulet, besueshmërinë e të dhënave dhe kronologjinë e zhvillimit. Ngjyra blu e thellë me portokalli, foto ekrani që zmadhohen me prekje.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  prezantim pune për jurinë: i saktë, i qetë, me produktin real në qendër
+   IDEA   paneli "Rrjedha" i vetë aplikacionit: shtatë stacione të numëruara dhe hyrja si një rol DEMO
+   PICTURE pamjet reale të ndërfaqes, të mëdha, në galeri për çdo rol; modeli 3D në hapje
+   COLOUR blu e thellë e markës #10282c, portokalli #e0562b si thekso, krem #f5f0e6, e bardhë
+   TYPE   Inter 800 për titujt, Inter për tekstin, si në aplikacion
+   LAYOUT laptop: titulli majtas, figura e madhe poshtë në gjithë gjerësinë; celular: titull, figurë, shifra */
+:root{color-scheme:light dark;--brand:#10282c;--deep:#0b1e21;--or:#e0562b;--cream:#f5f0e6;
+--bg:light-dark(#ffffff,#0e2225);--ink:light-dark(#10282c,#eef0ea);--soft:light-dark(#f5f0e6,#16312f);--mute:light-dark(#4d6366,#a9b8b6);--line:light-dark(#dcd6c8,#284642);--card:light-dark(#ffffff,#122b2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.04;font-weight:800}
+h2{font-size:clamp(28px,4vw,42px);line-height:1.08;font-weight:800}
+h3{font-size:19px;line-height:1.25;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.dark{background:var(--brand);color:var(--cream)}
+.dark .mute{color:#b9c7c4}
+.mute{color:var(--mute)}
+.lead{font-size:clamp(17px,1.8vw,20px);max-width:62ch}
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--cream);display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);border-bottom:1px solid #1f3d40}
+.top b{font-size:20px;letter-spacing:-.01em}
+.top nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.top nav a{flex:none;text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:8px;color:#d7e0dd}
+.top nav a:hover{background:#1c3a3d}
+.logo{width:30px;height:30px;flex:none}
+.hero{padding-bottom:0}
+.hero .tag{display:inline-block;background:var(--or);color:#fff;font-weight:700;font-size:13px;padding:5px 10px;border-radius:6px;margin-bottom:18px}
+.hero h1 span{color:var(--or)}
+.hero .lead{margin-top:18px;color:#dfe6e3}
+.shot{border-radius:14px;overflow:hidden;box-shadow:0 1px 0 #ffffff14 inset,0 24px 60px -24px #000a;border:1px solid #2a4a4d;background:#0b1e21}
+.hero .shot{margin-top:clamp(28px,4vw,48px);border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:-1px}
+.figs div{background:var(--card);padding:18px 18px 16px}
+.figs strong{display:block;font-size:clamp(26px,3.4vw,36px);font-weight:800;line-height:1.05;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--mute)}
+.under{padding-top:0;background:linear-gradient(var(--brand) 0 0) top/100% 0 no-repeat}
+.head{display:grid;gap:12px;margin-bottom:clamp(24px,3vw,40px)}
+/* rrjedha */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.flow::before{content:"";position:absolute;left:3%;right:3%;top:21px;height:4px;background:var(--or);border-radius:2px}
+.flow li{position:relative;padding-right:14px}
+.flow .n{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;background:var(--bg);border:4px solid var(--or);color:var(--ink);margin-bottom:14px;position:relative}
+.flow li:last-child .n{background:var(--or);color:#fff}
+.flow h3{margin-bottom:6px}
+.flow p{font-size:15px;color:var(--mute)}
+/* rolet */
+.roles{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.roles button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.roles button:hover{border-color:var(--or)}
+.roles button[aria-selected=true]{background:var(--brand);border-color:var(--brand);color:var(--cream)}
+:root[data-theme=dark] .roles button[aria-selected=true]{background:var(--or);border-color:var(--or);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .roles button[aria-selected=true]{background:var(--or);border-color:var(--or);color:#fff}}
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,3vw,44px);align-items:start}
+.role .q{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.3;margin:10px 0 16px;color:var(--or)}
+.role ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.role li{padding-left:22px;position:relative}
+.role li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:2px;background:var(--or)}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.gal figure{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.gal button{all:unset;cursor:zoom-in;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 40px -22px #0008}
+.gal button:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.gal img{aspect-ratio:16/10;width:100%;height:auto;object-fit:cover;background:var(--soft)}
+.gal figcaption{font-size:15px;margin-top:10px;color:var(--mute)}
+.gal figcaption b{color:var(--ink)}
+.galnav{display:flex;align-items:center;gap:10px;margin-top:10px}
+.galnav button{font:inherit;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.galnav button:hover{border-color:var(--or)}
+.galnav span{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+/* modulet */
+.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.mod p{font-size:15px;color:var(--mute);margin-top:6px}
+.mod small{display:block;margin-top:10px;font-size:13px;font-weight:600;color:var(--or)}
+/* besueshmëria */
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lv{background:#163538;border:1px solid #2a4a4d;border-radius:12px;padding:18px}
+.lv i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.lv p{color:#c4d0cd;font-size:15px;margin-top:6px}
+.quote{margin-top:28px;font-size:clamp(18px,2vw,22px);max-width:58ch}
+.quote b{color:#fff;background:#ffffff14;padding:1px 6px;border-radius:4px}
+/* kronologjia */
+.time{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--or);margin-left:8px}
+.tl li{position:relative;padding:0 0 22px 24px}
+.tl li::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--or)}
+.tl time{font-size:14px;font-weight:700;color:var(--or);white-space:nowrap}
+.tl p{margin-top:2px}
+.qual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;align-self:start}
+.qual div{background:var(--card);padding:18px}
+.qual strong{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.qual span{font-size:14px;color:var(--mute)}
+.qual .wide{grid-column:1/-1}
+.end{text-align:left}
+.end .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.end .logo{width:56px;height:56px}
+.note{font-size:14px;color:#a9b8b6;margin-top:26px;max-width:80ch}
+/* zmadhimi */
+dialog{border:0;padding:0;background:#071416f2;color:#f5f0e6;width:100vw;height:100%;max-width:none;max-height:none;margin:0}
+dialog::backdrop{background:#071416cc}
+.lb{display:flex;flex-direction:column;height:100%}
+.lb header{display:flex;align-items:center;gap:12px;padding:10px 14px}
+.lb header p{font-size:15px;flex:1}
+.lb header button{font:inherit;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #ffffff33;background:transparent;color:inherit;cursor:pointer}
+.lb .pane{flex:1;overflow:auto;display:grid;place-items:center;padding:8px}
+.lb img{max-height:100%;width:auto;border-radius:8px}
+.lb.big .pane{place-items:start}
+.lb.big img{max-height:none;max-width:none;width:1440px}
+@media(max-width:900px){.flow{grid-template-columns:1fr;gap:0}.flow::before{left:21px;right:auto;top:10px;bottom:10px;width:4px;height:auto}.flow li{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:16px;padding:0 0 18px}.flow .n{grid-row:span 2;margin:0}
+.role{grid-template-columns:1fr}.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.time{grid-template-columns:1fr}}
+@media(max-width:600px){.figs{grid-template-columns:1fr 1fr}.figs div:last-child{grid-column:1/-1}.top nav{display:none}.mods,.levels{grid-template-columns:1fr}.hero .shot{border-radius:10px 10px 0 0}}
+@media(prefers-reduced-motion:no-preference){.gal{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M80.47,22.57 A41,41 0 1 0 91,50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M91,50 L60,50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M64.91,28.7 A26,26 0 1 0 64.91,71.3" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" rx="2.5" fill="#E0562B"/></svg>
+  <b>gjurma</b>
+  <nav aria-label="Seksionet"><a href="#rrjedha">Rrjedha</a><a href="#rolet">Rolet</a><a href="#modulet">Modulet</a><a href="#besueshmeria">Besueshmëria</a><a href="#zhvillimi">Zhvillimi</a></nav>
+</header>
+
+<section class="band dark hero">
+  <div class="wrap">
+    <span class="tag">Prototip funksional · Tiranë</span>
+    <h1>Çdo ndërtim lë <span>gjurmë</span>.<br>Le ta shohim para se të ndërtohet.</h1>
+    <p class="lead">Gjurma është binjaku dixhital i qytetit: modeli 3D i Tiranës ku një ndërtesë e re provohet, ndikimi i saj matet dhe shpjegohet, dhe projekti çohet deri te dosja e lejes. Qytetari, zhvilluesi, ekspertët dhe Bashkia punojnë mbi të njëjtat të dhëna.</p>
+    <div class="shot"><img src="img/z-projekti.jpg" alt="Modeli 3D i Tiranës me zonat e planit dhe paneli i projektit DEMO me rrjedhën në shtatë hapa" width="1440" height="900"></div>
+  </div>
+</section>
+<section class="band under" style="padding-top:0">
+  <div class="wrap">
+    <div class="figs">
+      <div><strong>61,951</strong><span>ndërtesa në modelin 3D</span></div>
+      <div><strong>26</strong><span>tema ndikimi për çdo skenar</span></div>
+      <div><strong>7</strong><span>role, një model i qytetit</span></div>
+      <div><strong>58</strong><span>mbledhës nga 21 institucione dhe burime</span></div>
+      <div><strong>2,051</strong><span>njësi plani me rregullat e tyre</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rrjedha" style="padding-top:clamp(16px,3vw,40px)">
+  <div class="wrap">
+    <div class="head"><h2>Një projekt, shtatë hapa, nga parcela te leja.</h2><p class="lead mute">E njëjta rrjedhë që zhvilluesi sheh në panelin e projektit. Çdo hap ruhet, ka historik dhe lexohet nga rolet e tjera.</p></div>
+    <ol class="flow">
+      <li><div class="n">1</div><h3>Parcela</h3><p>Kufiri vizatohet në hartë ose zgjidhet nga adresa.</p></li>
+      <li><div class="n">2</div><h3>Ndërtesa</h3><p>Tipologjia, katet dhe gjurma, ose modeli 3D i arkitektit.</p></li>
+      <li><div class="n">3</div><h3>Analizat</h3><p>Sistemi llogarit ndikimin në 26 tema.</p></li>
+      <li><div class="n">4</div><h3>Rezultatet</h3><p>Çdo shifër me metodën, burimin dhe besueshmërinë.</p></li>
+      <li><div class="n">5</div><h3>Krahasimi</h3><p>Skenarë alternativë, temë për temë.</p></li>
+      <li><div class="n">6</div><h3>Raporti dhe dosja</h3><p>5 raporte zyrtare, PDF dhe JSON, me hash.</p></li>
+      <li><div class="n">7</div><h3>Leja</h3><p>Dokumentet, gatishmëria dhe paketa ZIP.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="rolet" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="head"><h2>Hyni si një nga shtatë rolet.</h2><p class="lead mute">Pamje reale nga prototipi, me projektin DEMO. Prekni një foto për ta zmadhuar.</p></div>
+    <div class="roles" role="tablist" aria-label="Rolet" id="tabs"></div>
+    <div id="panel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band" id="modulet">
+  <div class="wrap">
+    <div class="head"><h2>Çfarë ofron sot Gjurma.</h2><p class="lead mute">Gjashtëmbëdhjetë module që punojnë në prototip, secili për rolin që i duhet.</p></div>
+    <div class="mods" id="mods"></div>
+  </div>
+</section>
+
+<section class="band dark" id="besueshmeria">
+  <div class="wrap">
+    <div class="head"><h2>Çdo shifër tregon nga vjen dhe sa mund t'i besohet.</h2></div>
+    <div class="levels">
+      <div class="lv"><h3><i style="background:#5b8def"></i>Zyrtare</h3><p>Nga regjistrat publikë, me burim dhe datë.</p></div>
+      <div class="lv"><h3><i style="background:#2f8f6b"></i>Verifikuar</h3><p>E kontrolluar nga një specialist i identifikuar.</p></div>
+      <div class="lv"><h3><i style="background:#e0a33b"></i>Llogaritur</h3><p>Nga modeli, me metodën dhe hyrjet e shkruara.</p></div>
+      <div class="lv"><h3><i style="background:#9aa3a6"></i>Raportuar</h3><p>Nga qytetarët, e shënuar si e paverifikuar.</p></div>
+    </div>
+    <p class="quote">Kur mungon një e dhënë, platforma shkruan <b>„Ende pa të dhëna”</b> dhe arsyen. Asnjë shifër e shpikur. Dokumentet e lejes kontrollohen nga sistemi, por vendos gjithmonë njeriu.</p>
+  </div>
+</section>
+
+<section class="band" id="zhvillimi">
+  <div class="wrap time">
+    <div>
+      <div class="head"><h2>Si u ndërtua, në 20 ditë.</h2><p class="lead mute">Nga skeleti i parë te prototipi që sheh sot, sipas historikut të kodit.</p></div>
+      <ol class="tl" id="tl"></ol>
+    </div>
+    <div class="qual">
+      <div><strong>3,080</strong><span>teste automatike</span></div>
+      <div><strong>244</strong><span>operacione API</span></div>
+      <div><strong>5</strong><span>lloje raportesh zyrtare</span></div>
+      <div><strong>14</strong><span>profile aksesi</span></div>
+      <div class="wide"><span>Teknologjia: React dhe Cesium për modelin 3D, FastAPI, PostGIS, punë në sfond për simulimet, hyrje me Keycloak dhe ruajtje dokumentesh me MinIO. Koordinatat në sistemin kombëtar KRGJSH (EPSG:6870).</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark end">
+  <div class="wrap">
+    <h2>Para se ta ndërtojmë të ardhmen, le ta simulojmë.</h2>
+    <p class="lead mute" style="margin-top:14px">AI tregon pasojat. Vendosin njerëzit.</p>
+    <div class="row">
+      <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><path d="M80.47,22.57 A41,41 0 1 0 91,50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M91,50 L60,50" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M64.91,28.7 A26,26 0 1 0 64.91,71.3" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><rect x="41" y="41" width="18" height="18" rx="2.5" fill="#E0562B"/></svg>
+      <div><b style="font-size:26px">gjurma</b><p class="mute">Binjaku dixhital i qytetit</p></div>
+    </div>
+    <p class="note">Pamjet janë nga prototipi që punon sot. Projektet DEMO, dokumentet dhe mendimet janë shembuj prove; të dhënat e qytetit vijnë nga burime publike dhe OpenStreetMap. Raportet janë drafte pune, jo studime të certifikuara.</p>
+  </div>
+</section>
+
+<dialog id="lb" aria-label="Foto e zmadhuar"><div class="lb" id="lbw"><header><p id="lbc"></p><button type="button" id="lbz">Madhësia reale</button><button type="button" id="lbx">Mbyll</button></header><div class="pane"><img id="lbi" alt=""></div></div></dialog>
+
+<script>
+{
+const ROLES = [
+  { id: 'qytetari', name: 'Qytetari', q: '„Çfarë ndryshon pranë meje?”',
+    pts: ['Pa llogari: kërkon adresën dhe sheh treguesit e lagjes (gjelbërim, transport, nxehtësi, shkolla, shërbime).', 'Provon një ndërtesë në lagje dhe sheh ndikimin para dhe pas, pa ruajtur asgjë.', 'Lexon projektet në konsultim dhe lë mendim; publikohet pa emër pas moderimit.', 'Sheh vendimin e Bashkisë me arsyet dhe raportet publike.'],
+    shots: [['q-prane', 'Pranë meje', 'Treguesit e lagjes nga një adresë, secili me burimin.'], ['q-provo', 'Provo një ndërtesë', 'Pallat banimi 12 kate: rregullat e planit dhe ndikimet menjëherë.'], ['q-vendimi', 'Vendimi publik', 'Raportet dhe vendimi me arsye për projektin DEMO.']] },
+  { id: 'zhvilluesi', name: 'Zhvilluesi', q: '„Sa mund të ndërtoj dhe me çfarë ndikimi?”',
+    pts: ['Krijon projektin në hartë, vizaton parcelën dhe vendos ndërtesën ose skenarë alternativë.', 'Merr ndikimin në 26 tema: dielli dhe hija, gjelbërimi, trafiku, përmbytjet, zhurma, shkollat.', 'Llogarit fizibilitetin me supozimet e veta dhe krahason skenarët.', 'Gjeneron 5 raporte zyrtare dhe përgatit dosjen e lejes me gatishmërinë e dokumenteve.'],
+    shots: [['z-projekti', 'Projekti në 3D', 'Modeli i qytetit me zonat e planit dhe rrjedhën e projektit.'], ['z-rezultatet', 'Rezultatet', 'Dielli dhe hija: orët e diellit në fasada, me besueshmërinë dhe burimin.'], ['z-raportet', 'Raportet zyrtare', 'Draft VNM, raporti i ndikimit, për Bashkinë, përmbledhja qytetare, aneksi i lejes.'], ['z-gatishmeria', 'Gatishmëria e dosjes', 'Raport paraprak i plotësisë së dokumenteve të lejes.']] },
+  { id: 'arkitekti', name: 'Arkitekti', q: '„Si e çojmë projektin deri te leja?”',
+    pts: ['Ftohet në ekip si redaktor dhe sheh vetëm projektet ku është anëtar.', 'Shënime të ankoruara në hartë, detyra me afat dhe versione të projektit.', 'Ngarkon projektin arkitektonik; sistemi e njeh llojin dhe kontrollon emrin dhe licencën.', 'Shqyrtim me katër sy: kërkon korrigjim kur certifikata e zhvilluesit ka skaduar.'],
+    shots: [['a-ekipi', 'Ekipi i projektit', 'Anëtarët me rolet, versionet, shënimet dhe detyrat.'], ['a-dokumentet', 'Dokumentet e lejes', 'Projekti arkitektonik i ngarkuar, me sugjerimet automatike për kontroll.']] },
+  { id: 'ekspertet', name: 'Ekspertët', q: '„A qëndron toka? Si ndikon në mjedis?”',
+    pts: ['Eksperti i mjedisit lexon zhurmën, ajrin dhe gjelbërimin, me metodën dhe burimin e çdo shifre.', 'Çdo ekspert miraton vetëm seksionin e vet të raportit; vendimi regjistrohet me versionin.', 'Inxhinieri gjeoteknik sheh rreziqet, sondazhet përreth dhe spektrin sizmik EN 1998-1.', 'Eksport i drejtpërdrejtë CSV për ETABS, SAP2000 dhe Robot.'],
+    shots: [['e-mjedisi', 'Zhurma', 'Fasada më e zhurmshme dhe besueshmëria e vlerësimit.'], ['e-miratimi', 'Miratimi i seksioneve', 'Arkitektura, gjeoteknika, trafiku, akustika dhe VNM, secila me statusin.'], ['g-spektri', 'Spektri sizmik', 'Parametrat sipas EN 1998-1 dhe eksporti për programet strukturore.']] },
+  { id: 'planifikuesi', name: 'Planifikuesi', q: '„A përputhet me planin?”',
+    pts: ['Shqyrtimi me afatin ligjor në ditë pune dhe mendimet e reja.', 'Miratim ose refuzim vetëm me arsyetim, që publikohet me vendimin.', 'Rregullat e planit për 2,051 njësi, me versione; ajo që mungon duket qartë.', 'Draftet e PDV-së dhe observatori urban: dendësi, gjelbërim, shërbime, rreziqe.'],
+    shots: [['p-shqyrtimi', 'Shqyrtimi', 'Vendimi kërkon arsye; mendimet presin moderimin.'], ['p-observatori', 'Observatori urban', 'Gjelbërimi i qytetit, qelizë për qelizë, me metodën dhe burimin.'], ['p-rregullat', 'Rregullat e planit', 'Treguesit e PPV-së për çdo njësi dhe ata që mungojnë.']] },
+  { id: 'rishikuesi', name: 'Rishikuesi', q: '„Cili mendim publikohet?”',
+    pts: ['Moderuesi pa konflikt interesi sheh mendimet që presin miratim.', 'Publikon ose fsheh; mendimi del te faqja publike pa emrin e qytetarit.', 'Nuk merr vendime për projektin: rolet janë të ndara.'],
+    shots: [['r-moderimi', 'Moderimi', 'Mendimi i qytetarit me butonat Publiko dhe Mos e publiko.']] },
+  { id: 'te-dhenat', name: 'Të dhënat', q: '„Nga vijnë të dhënat dhe sa të freskëta janë?”',
+    pts: ['Administratori sheh 57 burime me datën e përditësimit; të vjetrat shënohen me të kuqe.', 'Mbledhësit rifreskohen vetë, sipas ritmit të secilit burim.', 'Ofruesi i të dhënave sheh sa objekte ka çdo shtresë publike dhe dërgon sondazhe ose matje për shqyrtim.'],
+    shots: [['d-mbledhesit', 'Mbledhësit', 'Burimet zyrtare dhe të hapura me freskinë e tyre.'], ['o-perdorimi', 'Përdorimi', '23 shtresa publike dhe 139,204 objekte.']] }
+];
+const MODS = [
+  ['Modeli 3D i qytetit', '61,951 ndërtesa, terren, pamje nga rruga', 'Të gjithë'], ['Pranë meje', 'Treguesit e lagjes nga adresa, pa llogari', 'Qytetari'],
+  ['Provo një ndërtim', 'Tipologji, kate, ndikimet menjëherë', 'Qytetari'], ['Parcela dhe skenarët', 'Kufiri në hartë, ndërtesa, alternativa', 'Zhvilluesi'],
+  ['Ndikimi urban', '26 tema, me metodë, burim dhe besueshmëri', 'Zhvilluesi, ekspertët'], ['Fizibiliteti', 'Kosto dhe të ardhura sipas supozimeve të zhvilluesit', 'Zhvilluesi'],
+  ['Krahasimi', 'Para dhe pas, me projektet e tjera, temë për temë', 'Zhvilluesi'], ['Bashkëpunimi', 'Ekipi, shënime në hartë, detyra, miratime', 'Ekipi'],
+  ['Raportet zyrtare', '5 lloje, PDF dhe JSON, me hash', 'Të gjithë'], ['Leja dhe dokumentet', 'Kërkesat, njohja e dokumenteve, gatishmëria, ZIP', 'Zhvilluesi, arkitekti'],
+  ['Gjeoteknika', 'Spektri EN 1998-1, eksport për ETABS dhe SAP2000', 'Inxhinieri'], ['Konsultimi dhe moderimi', 'Mendime pa emër, të miratuara nga moderuesi', 'Qytetari, rishikuesi'],
+  ['Shqyrtimi dhe vendimi', 'Afate në ditë pune, arsyetim publik', 'Planifikuesi'], ['Rregullat dhe PDV', '2,051 njësi plani me versione, drafte PDV', 'Planifikuesi'],
+  ['Observatori urban', 'Dendësi, gjelbërim, shërbime, rreziqe', 'Bashkia, studiuesit'], ['Të dhënat', '58 mbledhës, freskia, 244 operacione API', 'Administratori, ofruesit']
+];
+const TL = [
+  ['21.11.2026', 'Skeleti: skema e bazës, API, mbledhja e të dhënave dhe modeli 3D.'],
+  ['22.11.2026', 'Platforma: simulimet, kontributet, raportet dhe përdoruesit.'],
+  ['30.11.2026', 'Drafti i PDV-së dhe simulime më të shpejta.'],
+  ['01.12.2026', 'Hyrja me rolet DEMO dhe raportet zyrtare në ndërfaqe.'],
+  ['02.12.2026', 'Ndërfaqja e re, e njëjtë për të gjitha rolet.'],
+  ['06.12.2026', 'Adresat, zonat e ndjekura, shtresat sipas rolit, të dhënat e AKPT-së dhe harta 3D.'],
+  ['09.12.2026', 'Leja dhe dokumentet, ndikimi urban, fizibiliteti, parcelat dhe observatori.'],
+  ['10.12.2026', 'Moderimi i mendimeve dhe përmirësime të ndërfaqes.']
+];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+document.getElementById('mods').innerHTML = MODS.map(([t, d, w]) => `<div class="mod"><h3>${esc(t)}</h3><p>${esc(d)}</p><small>${esc(w)}</small></div>`).join('');
+document.getElementById('tl').innerHTML = TL.map(([d, t]) => `<li><time>${esc(d)}</time><p>${esc(t)}</p></li>`).join('');
+const tabs = document.getElementById('tabs'), panel = document.getElementById('panel');
+tabs.innerHTML = ROLES.map((r, i) => `<button type="button" role="tab" id="t-${r.id}" data-i="${i}" aria-selected="false">${esc(r.name)}</button>`).join('');
+let cur = -1;
+const show = (i, push) => {
+  if (i === cur) return; cur = i; const r = ROLES[i];
+  for (const b of tabs.children) b.setAttribute('aria-selected', String(b.dataset.i == i));
+  panel.innerHTML = `<div class="role"><div><h3 style="font-size:24px">${esc(r.name)}</h3><p class="q">${esc(r.q)}</p><ul>${r.pts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
+    <div><div class="gal" id="gal" tabindex="0" aria-label="Foto të ${esc(r.name)}">${r.shots.map(([f, t, c], k) => `<figure><button type="button" data-k="${k}" aria-label="Zmadho: ${esc(t)}"><img src="img/${esc(f)}.jpg" alt="${esc(t)}: ${esc(c)}" width="1440" height="900" loading="lazy"></button><figcaption><b>${esc(t)}.</b> ${esc(c)}</figcaption></figure>`).join('')}</div>
+    ${r.shots.length > 1 ? `<div class="galnav"><button type="button" id="gp" aria-label="Fotoja e mëparshme">‹</button><button type="button" id="gn" aria-label="Fotoja tjetër">›</button><span id="gc">1 / ${r.shots.length}</span></div>` : ''}</div></div>`;
+  const gal = document.getElementById('gal');
+  const at = () => Math.round(gal.scrollLeft / Math.max(1, gal.clientWidth));
+  const go = (d) => { const k = Math.min(r.shots.length - 1, Math.max(0, at() + d)); gal.children[k].scrollIntoView({ block: 'nearest', inline: 'start' }); };
+  const gc = document.getElementById('gc');
+  if (gc) { gal.addEventListener('scroll', () => { gc.textContent = `${at() + 1} / ${r.shots.length}`; }, { passive: true });
+    document.getElementById('gp').onclick = () => go(-1); document.getElementById('gn').onclick = () => go(1); }
+  gal.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  gal.addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (b) open(r.shots[+b.dataset.k]); });
+  if (push && location.hash !== '#' + r.id) history.replaceState(null, '', '#' + r.id);
+};
+tabs.addEventListener('click', (e) => { const b = e.target.closest('button[data-i]'); if (b) show(+b.dataset.i, true); });
+tabs.addEventListener('keydown', (e) => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; const i = (cur + d + ROLES.length) % ROLES.length; show(i, true); tabs.children[i].focus(); });
+const fromHash = () => { const i = ROLES.findIndex((r) => '#' + r.id === location.hash); if (i >= 0) { show(i, false); document.getElementById('rolet').scrollIntoView(); } };
+window.addEventListener('hashchange', fromHash);
+show(0, false); fromHash();
+const lb = document.getElementById('lb'), lbw = document.getElementById('lbw'), lbi = document.getElementById('lbi');
+const open = ([f, t, c]) => { lbi.src = `img/${f}.jpg`; lbi.alt = `${t}: ${c}`; document.getElementById('lbc').textContent = `${t}. ${c}`; lbw.classList.remove('big'); document.getElementById('lbz').textContent = 'Madhësia reale';
+  if (lb.showModal) lb.showModal(); else lb.setAttribute('open', ''); };
+document.getElementById('lbx').onclick = () => lb.close ? lb.close() : lb.removeAttribute('open');
+document.getElementById('lbz').onclick = (e) => { const big = lbw.classList.toggle('big'); e.target.textContent = big ? 'Përshtat ekranit' : 'Madhësia reale'; };
+lb.addEventListener('click', (e) => { if (e.target.classList.contains('pane')) lb.close(); });
+}
+</script>
+</body>
+</html>
